@@ -297,7 +297,11 @@ Gemini returns 2-5MB images. The resize is smart — it measures the non-image o
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `GEMINI_API_KEY` | Yes | — | Google AI API key from [AI Studio](https://aistudio.google.com/apikey) |
-| `GEMINI_DEFAULT_MODEL` | No | `gemini-3.1-pro-preview` | Default model for `gemini_chat` and `analyze_image` |
+| `GEMINI_DEFAULT_MODEL` | No | `gemini-3.1-pro-preview` | Default model for `gemini_chat`; also used by `analyze_image` unless overridden |
+| `GEMINI_DEFAULT_DEEP_RESEARCH_MODEL` | No | `gemini-3-flash-preview` | Default model for `gemini_deep_research` |
+| `GEMINI_DEFAULT_IMAGE_ANALYSIS_MODEL` | No | value of `GEMINI_DEFAULT_MODEL` or `gemini-3.1-pro-preview` | Default model for `analyze_image` |
+| `GEMINI_DEFAULT_IMAGE_DESCRIBE_MODEL` | No | `gemini-3-flash-preview` | Default model for `describe_image` |
+| `GEMINI_DEFAULT_IMAGE_GENERATION_MODEL` | No | `gemini-3-pro-image-preview` | Default model for `generate_image` and `edit_image` |
 | `GEMINI_DEFAULT_GROUNDING` | No | `true` | Enable Google Search grounding by default |
 | `GEMINI_IMAGE_OUTPUT_DIR` | No | — | Auto-save directory for generated images and videos |
 | `GEMINI_ALLOW_EXPERIMENTAL` | No | `false` | Include experimental/preview models in auto-discovery |
@@ -312,6 +316,7 @@ Gemini returns 2-5MB images. The resize is smart — it measures the non-image o
 | `gemini_chat` | Chat with Gemini 3.1 Pro. Google Search grounding on by default. Supports `thinking_level` |
 | `gemini_deep_research` | Multi-step iterative research with Google Search. Synthesises comprehensive reports |
 | `gemini_list_models` | Lists available models from the Gemini API |
+| `gemini_select_model` | Sets the default model for the current MCP server session |
 | `gemini_help` | Documentation for all features without leaving Claude |
 | `gemini_prompt_assistant` | Expert guidance for image generation with 9 chart design systems |
 | `generate_image` | Image generation with optional search grounding. Full-res saved to disk |
@@ -330,6 +335,7 @@ Gemini returns 2-5MB images. The resize is smart — it measures the non-image o
 | Model | Used by | Notes |
 |-------|---------|-------|
 | `gemini-3.1-pro-preview` | `gemini_chat`, `analyze_image` | Default. Advanced reasoning |
+| `gemini-3.5-flash` | `gemini_chat`, `analyze_image`, `gemini_deep_research` | Fast optional model when available for your API key |
 | `gemini-3-pro-image-preview` | `generate_image`, `edit_image` | Nano Banana Pro — highest quality image generation |
 | `gemini-2.5-flash-image` | `generate_image` (optional) | Faster generation, higher volume |
 | `gemini-3-flash-preview` | `describe_image` | Fast general descriptions |

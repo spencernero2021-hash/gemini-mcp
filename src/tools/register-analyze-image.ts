@@ -7,6 +7,8 @@ import { imageInputSchema } from './schemas.js';
 import type { ToolContext } from './types.js';
 
 export function register(ctx: ToolContext): void {
+  const defaultModel = ctx.geminiService.getImageAnalysisModel();
+
   ctx.server.registerTool(
     'analyze_image',
     {
@@ -14,7 +16,7 @@ export function register(ctx: ToolContext): void {
       description:
         'Analyze and extract information from one or more images using Gemini multimodal understanding. ' +
         'Returns a text analysis — no image is generated. ' +
-        'Default model: gemini-3-pro-preview.',
+        `Default model: ${defaultModel}.`,
       inputSchema: {
         images: z.array(imageInputSchema)
           .min(1)
@@ -23,7 +25,7 @@ export function register(ctx: ToolContext): void {
           .describe('What to analyze or extract from the image(s)'),
         model: z.string()
           .optional()
-          .describe('Model to use (default: gemini-3-pro-preview)'),
+          .describe(`Model to use (default: ${defaultModel})`),
         max_tokens: z.number()
           .int()
           .min(1)
@@ -58,7 +60,7 @@ export function register(ctx: ToolContext): void {
         const result = await ctx.geminiService.analyzeImages({
           images: resolved as any,
           prompt,
-          model: model || 'gemini-3-pro-preview',
+          model,
           maxTokens: max_tokens,
           globalMediaResolution: global_media_resolution
         });

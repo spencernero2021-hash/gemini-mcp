@@ -226,8 +226,27 @@ export class GeminiService extends BaseService {
     return this.defaultModel;
   }
 
+  getImageAnalysisModel(): string {
+    return this.config.defaultImageAnalysisModel || this.defaultModel;
+  }
+
   getDeepResearchModel(): string {
     return this.config.defaultDeepResearchModel || this.defaultModel;
+  }
+
+  setDefaultModel(model: string, scope: 'chat' | 'analyze_image' | 'deep_research' | 'all' = 'all'): void {
+    if (scope === 'chat' || scope === 'all') {
+      this.defaultModel = model;
+      this.config.defaultModel = model;
+    }
+
+    if (scope === 'analyze_image' || scope === 'all') {
+      this.config.defaultImageAnalysisModel = model;
+    }
+
+    if (scope === 'deep_research' || scope === 'all') {
+      this.config.defaultDeepResearchModel = model;
+    }
   }
 
   private addInlineCitations(text: string, groundingMetadata: any): string {

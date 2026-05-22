@@ -16,6 +16,7 @@ import { registerGeminiHelp } from './tools/gemini-help.js';
 import { registerPromptAssistant } from './tools/image-prompt-assistant.js';
 import { register as registerChat } from './tools/register-chat.js';
 import { register as registerListModels } from './tools/register-list-models.js';
+import { register as registerSelectModel } from './tools/register-select-model.js';
 import { register as registerDeepResearch } from './tools/register-deep-research.js';
 import { register as registerDescribeImage } from './tools/register-describe-image.js';
 import { register as registerAnalyzeImage } from './tools/register-analyze-image.js';
@@ -31,7 +32,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_IMAGE_OUTPUT_DIR = resolve(__dirname, '..', 'output');
 
 const TOOL_NAMES = [
-  'gemini_chat', 'gemini_list_models', 'gemini_deep_research',
+  'gemini_chat', 'gemini_list_models', 'gemini_select_model', 'gemini_deep_research',
   'generate_image', 'edit_image', 'describe_image', 'analyze_image',
   'generate_video',
   'load_image_from_path', 'generate_landing_page', 'generate_svg',
@@ -91,6 +92,7 @@ class GeminiMcpServer {
       registerPromptAssistant(this.server);
       registerChat(ctx);
       registerListModels(ctx);
+      registerSelectModel(ctx);
       registerDeepResearch(ctx);
       registerDescribeImage(ctx);
       registerAnalyzeImage(ctx);
