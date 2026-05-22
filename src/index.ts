@@ -72,7 +72,10 @@ class GeminiMcpServer {
     try {
       const isValid = await this.geminiService.validateConfig();
       if (!isValid) {
-        throw new Error('Gemini API key validation failed');
+        logger.warn(
+          'Gemini API key validation failed or could not reach the Gemini API. ' +
+          'Starting MCP server anyway; tool calls will report API errors if access is unavailable.'
+        );
       }
 
       logger.info('Starting Gemini MCP Server...');
